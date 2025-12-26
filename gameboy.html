@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Boy History | 像素冒險</title>
+    
+    
+    <link rel="stylesheet" href="gameboy.css">
+    
+    <!-- 字型 -->
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Noto+Sans+TC:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- 返回首頁 -->
+    <a href="index.html" class="back-btn">
+        <span>◀ BACK</span>
+    </a>
+
+    <!-- 遊戲世界容器  -->
+    <div class="game-world">
+        
+        <!-- 背景層  -->
+        <div class="sky-layer"></div>
+        
+        <!-- 地面層  -->
+        <div class="ground-layer"></div>
+
+        <!-- 卡片軌道 -->
+        <div class="card-track">
+
+            <!-- 起點介紹 -->
+            <div class="intro-block">
+                <h1>GAME BOY<br>LEGACY</h1>
+                <p>Scroll to Start ➤</p>
+            </div>
+
+            <!-- 卡片 1: 俄羅斯方塊  -->
+            <div class="game-card card-high">
+                <div class="card-visual">
+                    <img src="img/tetris_screen.png" alt="Tetris" onerror="this.style.display='none'; this.parentNode.querySelector('.placeholder-box').style.display='block';">
+                    
+                    <div class="placeholder-box" style="display: none;">
+                        tetris_screen.png<br>
+                        (300x200px)
+                    </div>
+                </div>
+                <div class="card-info">
+                    <h2>1989</h2>
+                    <h3>Tetris</h3>
+                    <p>這款由蘇聯工程師阿列克謝·帕基特諾夫設計的益智遊戲，是 Game Boy 成功的重要基石。任天堂將其作為主機的同捆遊戲，證明了掌機不需要最強的畫質，只需要最令人上癮的遊戲性。它那簡單卻深奧的方塊堆疊玩法，讓無數玩家在黑白螢幕前廢寢忘食。</p>
+                </div>
+            </div>
+
+            <!-- 卡片 2: 超級瑪利歐樂園  -->
+            <div class="game-card card-low">
+                <div class="card-visual">
+                    <img src="img/mario_land.png" alt="Super Mario Land" onerror="this.style.display='none'; this.parentNode.querySelector('.placeholder-box').style.display='block';">
+
+                    <div class="placeholder-box" style="display: none;">
+                        mario_land.png<br>
+                        (300x200px)
+                    </div>
+                </div>
+                <div class="card-info">
+                    <h2>1989</h2>
+                    <h3>Super Mario Land</h3>
+                    <p>瑪利歐首次踏上掌機平台，展開了一場不同於家用機「蘑菇王國」的奇異冒險。雖然受限於硬體只有黑白畫面，但透過精巧的關卡設計、獨特的載具關卡（潛水艇與飛機）以及田中宏和操刀的經典配樂，成功將瑪利歐的魅力濃縮於掌心，最終創下 1800 萬套的驚人銷量。</p>
+                </div>
+            </div>
+
+            <!-- 卡片 3: 薩爾達傳說  -->
+            <div class="game-card card-mid">
+                <div class="card-visual">
+                    <img src="img/zelda_link.png" alt="Link's Awakening" onerror="this.style.display='none'; this.parentNode.querySelector('.placeholder-box').style.display='block';">
+
+                    <div class="placeholder-box" style="display: none;">
+                        zelda_link.png<br>
+                        (300x200px)
+                    </div>
+                </div>
+                <div class="card-info">
+                    <h2>1993</h2>
+                    <h3>Link's Awakening</h3>
+                    <p>《薩爾達傳說 織夢島》以其哀傷而美麗的劇情聞名。它突破了當時掌機 RPG 的格局，打造了一個完整且充滿謎題的島嶼世界。這部作品證明了即使在小小的單色螢幕上，也能呈現出史詩般的冒險體驗與深刻的敘事，成為許多玩家心中最難忘的回憶。</p>
+                </div>
+            </div>
+
+            <!-- 卡片 4: 寶可夢  -->
+            <div class="game-card card-high">
+                <div class="card-visual">
+                    <img src="img/pokemon_red.png" alt="Pokémon Red / Blue" onerror="this.style.display='none'; this.parentNode.querySelector('.placeholder-box').style.display='block';">
+
+                    <div class="placeholder-box" style="display: none;">
+                        pokemon_red.png<br>
+                        (300x200px)
+                    </div>
+                </div>
+                <div class="card-info">
+                    <h2>1996</h2>
+                    <h3>Pokémon Red / Blue</h3>
+                    <p>這不僅是遊戲，更是社會現象。收集、交換、對戰的機制完美契合了 Game Boy 的傳輸線功能。151 隻寶可夢的圖鑑蒐集樂趣，讓本已進入生命週期末段的 Game Boy 奇蹟般地重返榮耀，開啟了長達數十年的寶可夢王朝，也定義了現代 RPG 的社交玩法。</p>
+                </div>
+            </div>
+
+            
+            <a href="index.html" class="end-block">
+                
+                <img src="img/castle.png" alt="Castle" class="end-castle-img" onerror="this.style.display='none'; this.parentNode.insertAdjacentHTML('afterbegin', '<div class=\'placeholder-box\'>請放入 castle.png</div>');">
+                
+                <div class="castle-text">
+                    LEVEL CLEAR!<br>
+                    <span style="font-size: 0.6rem; color: #ffeb3b;">(Click to Return Home)</span>
+                </div>
+            </a>
+
+        </div>
+    </div>
+
+</body>
+</html>

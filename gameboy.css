@@ -1,0 +1,305 @@
+
+
+:root {
+    --sky-color: #5c94fc;       /* 天空 */
+    --card-border: #fff;
+    --pixel-font: 'Press Start 2P', cursive;
+    --main-font: 'Noto Sans TC', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #000;
+    font-family: var(--main-font);
+    overflow-y: hidden; /* 禁止垂直捲動 */
+}
+
+/* 返回按鈕 */
+.back-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 100;
+    color: white;
+    text-decoration: none;
+    font-family: var(--pixel-font);
+    font-size: 1rem;
+    text-shadow: 2px 2px 0 #000;
+    background: rgba(0,0,0,0.5);
+    padding: 10px 15px;
+    border: 2px solid white;
+    border-radius: 5px;
+    transition: 0.2s;
+}
+
+.back-btn:hover {
+    background: white;
+    color: black;
+    text-shadow: none;
+    transform: scale(1.1);
+}
+
+/* 遊戲世界容器 */
+.game-world {
+    width: 100vw;
+    height: 100vh;
+    overflow-x: auto; /* 開啟橫向捲動 */
+    overflow-y: hidden;
+    position: relative;
+    display: flex;
+    align-items: center; /* 讓內容垂直置中 */
+}
+
+/* 背景層設計  */
+.sky-layer {
+    position: fixed; 
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--sky-color);
+    z-index: -2;
+}
+
+.ground-layer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 15vh; /* 地面高度 */
+    background-color: #c84c0c;  
+    
+    /* 地面素材設定 */
+    background-image: url('../img/mario_ground_tile.png'); 
+    background-repeat: repeat-x; 
+    background-size: auto 100%; /* 高度撐滿這一條 */
+    z-index: -1;
+    border-top: 4px solid #000;
+}
+
+/* --- 卡片軌道 --- */
+.card-track {
+    display: flex;
+    padding: 0 10vw; /* 左右留白 */
+    height: 100%;
+    align-items: center; /* 預設垂直置中 */
+    width: max-content; /* 寬度根據內容自動撐開 */
+}
+
+/* --- 介紹區塊 --- */
+.intro-block {
+    margin-right: 25vw; /* 增加與第一張卡片的距離 */
+    text-align: center;
+    color: white;
+    text-shadow: 4px 4px 0 #000;
+}
+
+.intro-block h1 {
+    font-family: var(--pixel-font);
+    font-size: 3rem;
+    line-height: 1.5;
+    margin-bottom: 20px;
+    color: #fca048; /* Logo 黃橘色 */
+}
+
+.intro-block p {
+    font-family: var(--pixel-font);
+    font-size: 1rem;
+    animation: blink 1s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+/* --- 遊戲卡片樣式 --- */
+.game-card {
+    width: 400px; /* 卡片寬度 */
+    background: #fff;
+    border: 4px solid #000;
+    /* 像素風陰影 */
+    box-shadow: 8px 8px 0 rgba(0,0,0,0.5); 
+    margin-right: 250px; /* 卡片間距 */
+    padding: 20px;
+    position: relative;
+    flex-shrink: 0; /* 防止被擠壓 */
+    
+    /* 漂浮動畫設定 */
+    animation: float 3s ease-in-out infinite;
+}
+
+/* 卡片錯落排版 (High/Mid/Low) */
+.card-high {
+    transform: translateY(-80px); /* 往上浮 */
+    animation-delay: 0s;
+}
+
+.card-mid {
+    transform: translateY(0); /* 置中 */
+    animation-delay: 1s; /* 錯開動畫時間 */
+}
+
+.card-low {
+    transform: translateY(80px); /* 往下沉 */
+    animation-delay: 0.5s;
+}
+
+/* 漂浮動畫 Keyframes */
+@keyframes float {
+    0%, 100% { margin-top: 0px; }
+    50% { margin-top: -20px; }
+}
+
+/* 圖片區域 */
+.card-visual {
+    width: 100%;
+    height: 220px;
+    background: #333;
+    margin-bottom: 15px;
+    border: 2px solid #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.card-visual img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    image-rendering: pixelated; /* 讓像素圖放大不模糊 */
+}
+
+/* 圖片佔位符樣式 */
+.placeholder-box {
+    color: #00ff00; /* 復古綠 */
+    font-family: monospace;
+    text-align: center;
+    border: 1px dashed #666;
+    padding: 20px;
+    width: 90%;
+}
+
+/* 卡片資訊 */
+.card-info h2 {
+    font-family: var(--pixel-font);
+    color: #e60012; /* 任天堂紅 */
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+.card-info h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+    color: #000;
+}
+
+.card-info p {
+    font-size: 0.95rem;
+    color: #444;
+    line-height: 1.8;
+    text-align: justify;
+}
+
+/* 終點城堡 (互動與浮空設定)  */
+.end-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-left: 50px;
+    text-decoration: none; /* 移除連結底線 */
+    cursor: pointer;       /* 變更游標為手指 */
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+    
+    /* 關鍵定位設定 */
+    position: relative; 
+    align-self: flex-end; /* 強制對齊底部 */
+    margin-bottom: 14.5vh; 
+}
+
+/* 城堡圖片樣式 */
+.end-castle-img {
+    width: 630px;  
+    height: auto;
+    image-rendering: pixelated; /* 像素風格 */
+    filter: drop-shadow(8px 8px 0px rgba(0,0,0,0.5)); /* 陰影 */
+    transition: transform 0.3s;
+    /* 確保圖片是底層 */
+    position: relative;
+    z-index: 1;
+}
+
+/* Hover 效果：放大並開始漂浮 */
+.end-block:hover {
+    transform: scale(1.05); 
+    animation: float 2s ease-in-out infinite; 
+}
+
+.end-block:active {
+    transform: scale(0.95); /* 點擊時縮小效果 */
+}
+
+/* 城堡上的文字 (Overlay) */
+.castle-text {
+    /* 絕對定位：疊在城堡圖片上 */
+    position: absolute;
+    bottom: 30px; /* 距離底部 30px，疊在城堡基座上 */
+    left: 50%;
+    transform: translateX(-50%); /* 水平置中 */
+    width: 100%; /* 寬度撐滿 */
+    z-index: 10; /* 確保文字在圖片上層 */
+    
+    /* 文字樣式 */
+    font-family: var(--pixel-font);
+    color: white;
+    font-size: 1.5rem;
+    text-align: center;
+    
+    /* 描邊 */
+    text-shadow: 
+        3px 3px 0 #000,
+        -1px -1px 0 #000,  
+        1px -1px 0 #000,
+        -1px 1px 0 #000,
+        1px 1px 0 #000;
+}
+
+/*背景雲朵裝飾  */
+.game-world::before, .game-world::after {
+    content: '';
+    position: absolute;
+    background-color: #ffffff; 
+    border: 4px solid #f0dddd; /* 淡淡的粉邊框 */
+    border-radius: 50%;
+    z-index: 1;
+    opacity: 0.8; 
+    pointer-events: none; /* 讓雲朵不會擋住滑鼠點擊 */
+}
+
+/* 雲朵 1 (左上) */
+.game-world::before {
+    top: 100px;
+    left: 50px;
+    width: 100px;
+    height: 60px;
+    box-shadow: 
+        50px 0 0 -10px #ffffff,
+        25px 20px 0 0 #ffffff;
+}
+
+/* 雲朵 2 (右上) */
+.game-world::after {
+    top: 120px;
+    left: 1500px; 
+    width: 120px;
+    height: 70px;
+    box-shadow: 
+        -100px 0 0 -15px #ffffff,
+        -20px 25px 0 0 #ffffff;
+}

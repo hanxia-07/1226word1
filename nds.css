@@ -1,0 +1,238 @@
+
+
+:root {
+    --nds-grey: #e0e5e5;      /* NDS 介面底色 */
+    --nds-grid: #c0c5c5;      /* 網格線顏色 */
+    --nds-dark: #333333;      /* 文字深灰 */
+    --nds-highlight: #00d2be; /* NDS 經典青色 */
+    --hinge-color: #d1d1d1;   /* 轉軸顏色 */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--nds-grey);
+    color: var(--nds-dark);
+    font-family: 'Inter', 'Noto Sans TC', sans-serif;
+    
+    
+    background-image: 
+        linear-gradient(var(--nds-grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--nds-grid) 1px, transparent 1px);
+    background-size: 20px 20px; 
+}
+
+/* 返回按鈕 */
+.back-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 100;
+    background: #fff;
+    padding: 8px 20px;
+    border-radius: 20px 5px 5px 20px; 
+    border: 2px solid #ccc;
+    box-shadow: 0 4px 0 #bbb;
+    text-decoration: none;
+    color: #555;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: 0.1s;
+}
+
+.back-btn:active {
+    transform: translateY(4px);
+    box-shadow: 0 0 0 #bbb;
+}
+
+/* --- 雙螢幕佈局核心 --- */
+.nds-container {
+    width: 100%;
+    max-width: 600px; 
+    margin: 0 auto;
+    position: relative;
+    
+}
+
+/* 遊戲區段 */
+.dual-screen-section {
+    position: relative;
+    padding-bottom: 50px; /* 區段間距 */
+}
+
+/* 上螢幕*/
+.top-screen {
+    position: sticky;
+    
+    
+    top: 60px; 
+    
+    height: 380px; 
+    
+    
+    background: #f2f2f2; 
+    border: 2px solid #dcdcdc;
+    border-radius: 20px 20px 0 0; 
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15); 
+    
+    padding: 25px 30px; 
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+}
+
+/* 螢幕內容容器 (黑色 LCD 部分) */
+.screen-content {
+    width: 100%;
+    height: 100%;
+    background: #000;
+    border: 2px solid #555; /* LCD 內框 */
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+}
+
+.screen-content img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    transition: 0.5s;
+}
+
+.placeholder {
+    display: none;
+    width: 100%;
+    height: 100%;
+    justify-content: center;
+    align-items: center;
+    background: #222;
+    color: #555;
+    font-family: monospace;
+    text-align: center;
+}
+
+/* 轉軸 (Hinge - 改良版) */
+.hinge {
+    height: 40px;
+    background: linear-gradient(to bottom, #ddd, #f9f9f9, #ddd); /* 金屬光澤更明顯 */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    position: sticky;
+    /* 關鍵修改 3: 因為上螢幕 top 是 60，高度是 380，所以轉軸要在 60+380 = 440 的位置 */
+    top: 440px; 
+    
+    z-index: 15;
+    border-top: 1px solid #ccc;
+    border-bottom: 1px solid #ccc;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+}
+
+.hinge-detail {
+    font-size: 0.7rem;
+    color: #aaa;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: bold;
+    text-shadow: 1px 1px 0 #fff;
+}
+
+/* 下螢幕 (文字內容區) */
+.bottom-screen {
+    min-height: 450px; 
+    padding: 0 30px; /* 左右留白 */
+    
+    
+    background: #f2f2f2;
+    border-left: 2px solid #dcdcdc;
+    border-right: 2px solid #dcdcdc;
+    
+    
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 5;
+}
+
+
+.text-card {
+    background: #fff;
+    border: 2px solid var(--nds-dark);
+    border-radius: 10px;
+    padding: 30px;
+    width: 100%;
+    
+    
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.05); 
+    
+    transition: 0.3s;
+    cursor: default;
+    margin: 40px 0; 
+}
+
+.text-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--nds-highlight);
+    box-shadow: 0 5px 15px rgba(0, 210, 190, 0.2);
+}
+
+.text-card h2 {
+    font-size: 0.9rem;
+    color: #888;
+    margin-bottom: 5px;
+}
+
+.text-card h1 {
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    color: var(--nds-dark);
+}
+
+.text-card p {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #555;
+    text-align: justify;
+}
+
+.specs {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px;
+}
+
+.specs span {
+    background: var(--nds-highlight);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+/* 底部返回按鈕 */
+.home-btn {
+    margin-top: 20px;
+    margin-bottom: 40px;
+    display: inline-block;
+    padding: 15px 40px;
+    background: var(--nds-dark);
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.home-btn:hover {
+    background: var(--nds-highlight);
+    transform: scale(1.05);
+}

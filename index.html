@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>掌機進化博物館 | Console Museum</title>
+
+
+    <link rel="stylesheet" href="style.css">
+
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;800&family=Noto+Sans+TC:wght@300;500;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <section id="lobby">
+        <h1 class="lobby-title">掌機回憶錄</h1>
+
+        <div class="card-container">
+
+            <!-- 選項 1: Game Boy -->
+            <!-- 點擊跳轉 gameboy.html (暫定) -->
+            <a href="gameboy.html" class="card">
+                <div class="card-img">
+
+                    <img src="gameboy.png" alt="Game Boy"
+                        onerror="this.style.display='none'; this.parentNode.classList.add('no-img');">
+                    <span class="placeholder-text">gameboy_cover.png</span>
+                </div>
+                <div class="card-text">
+                    <h3>Game Boy Series</h3>
+                    <span>1989 - 2005</span>
+                </div>
+            </a>
+
+            <!-- 選項 2: Nintendo DS -->
+            <!-- 點擊 nds.html -->
+            <a href="nds.html" class="card">
+                <div class="card-img">
+
+                    <img src="nintendo.png" alt="Nintendo DS"
+                        onerror="this.style.display='none'; this.parentNode.classList.add('no-img');">
+                    <span class="placeholder-text">nds_cover.png</span>
+                </div>
+                <div class="card-text">
+                    <h3>Nintendo DS</h3>
+                    <span>2004 - 2013</span>
+                </div>
+            </a>
+
+            <!-- 選項 3: PSP  -->
+            <!-- 點擊跳轉 psp.html -->
+            <a href="psp.html" class="card">
+                <div class="card-img">
+
+                    <img src="psp_cover.png" alt="PSP"
+                        onerror="this.style.display='none'; this.parentNode.classList.add('no-img');">
+                    <span class="placeholder-text">psp_cover.png</span>
+                </div>
+                <div class="card-text">
+                    <h3>PlayStation Portable</h3>
+                    <span>2004 - 2014</span>
+                </div>
+            </a>
+
+        </div>
+
+        <p class="hint-text">請選擇您想探索的掌機歷史</p>
+        <!-- 這裡可以放類按鈕的地方想不到塞甚麼先塞學號了 -->
+        <div id="floating-author">113111145</div>
+
+    </section>
+
+</body>
+
+</html>

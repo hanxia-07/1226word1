@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PSP History | 多媒體帝國</title>
+    
+    
+    <link rel="stylesheet" href="psp.css">
+    
+    <!-- 引入字型 (Roboto/Arial) -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&family=Noto+Sans+TC:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- 背景波浪動畫容器 -->
+    <div class="wave-container">
+        <div class="wave wave1"></div>
+        <div class="wave wave2"></div>
+        <div class="wave wave3"></div>
+    </div>
+
+    <!-- 頂部功能列 (模擬 PSP 頂部介面) -->
+    <div class="system-bar">
+        <div class="left-info">12/12 12:00 PM</div>
+        <div class="right-info">
+            <span class="battery">🔋</span> 100%
+        </div>
+    </div>
+
+    <!-- 返回按鈕 (模擬 L 鍵) -->
+    <a href="index.html" class="back-btn">
+        <span class="btn-label">L</span> BACK
+    </a>
+
+    <!-- 主要內容捲動區 (XMB Flow) -->
+    <div class="xmb-container">
+        
+        <!-- 卡片 1: 硬體介紹 -->
+        <section class="glass-card">
+            <div class="card-visual">
+                
+                <img src="psp_console.png" alt="PSP Console" onerror="this.style.display='none'; this.parentNode.querySelector('.placeholder').style.display='flex';">
+                <div class="placeholder">
+                    psp_console.png<br>(透明背景佳)
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="category-icon">HARDWARE</div>
+                <h1>PlayStation Portable</h1>
+                <h2>2004</h2>
+                <p>21 世紀的 Walkman。Sony 將家用主機 PS2 的等級畫質塞進了口袋。擁有 4.3 吋 16:9 寬螢幕、高品質立體聲，以及獨特的 UMD 光碟格式。它不只是遊戲機，更是當年最強大的隨身多媒體播放器。</p>
+            </div>
+        </section>
+
+        <!-- 卡片 2: 魔物獵人 -->
+        <section class="glass-card">
+            <div class="card-visual">
+                <img src="monster_hunter.png" alt="Monster Hunter" onerror="this.style.display='none'; this.parentNode.querySelector('.placeholder').style.display='flex';">
+                <div class="placeholder">
+                    monster_hunter.png<br>
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="category-icon">GAME</div>
+                <h1>Monster Hunter Portable 2nd G</h1>
+                <h2>2008</h2>
+                <p>這款遊戲引發了日本的「社會現象」。為了狩獵巨大的飛龍，玩家們帶著 PSP 在公園、速食店面對面連線。著名的「C手 (The Claw)」握法成為了老玩家的共同回憶，它單槍匹馬延續了 PSP 的生命週期。</p>
+            </div>
+        </section>
+
+        <!-- 卡片 3: 戰神 -->
+        <section class="glass-card">
+            <div class="card-visual">
+                <img src="god_of_war.png" alt="God of War" onerror="this.style.display='none'; this.parentNode.querySelector('.placeholder').style.display='flex';">
+                <div class="placeholder">
+                    god_of_war.png<br>
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="category-icon">GAME</div>
+                <h1>God of War: Chains of Olympus</h1>
+                <h2>2008</h2>
+                <p>榨乾主機效能的極致之作。開發商 Ready at Dawn 證明了 PSP 也能呈現出不輸給家用主機的壯闊場景與光影特效，讓奎托斯的怒火在掌中完美燃燒。</p>
+            </div>
+        </section>
+
+        <!-- 卡片 4: 俠盜獵車手 -->
+        <section class="glass-card">
+            <div class="card-visual">
+                <img src="gta_psp.png" alt="GTA" onerror="this.style.display='none'; this.parentNode.querySelector('.placeholder').style.display='flex';">
+                <div class="placeholder">
+                    gta_psp.png<br>
+                </div>
+            </div>
+            <div class="card-content">
+                <div class="category-icon">GAME</div>
+                <h1>GTA: Liberty City Stories</h1>
+                <h2>2005</h2>
+                <p>將整個自由城塞進口袋。在手機效能還未跟上的年代，能在掌機上玩到完整的 3D 開放世界《俠盜獵車手》簡直是黑科技，展現了 PSP 驚人的運算能力。</p>
+            </div>
+            
+            <!-- 尾端連結 -->
+            <a href="index.html" class="home-link">
+                ● return to home
+            </a>
+        </section>
+
+    </div>
+
+</body>
+</html>
